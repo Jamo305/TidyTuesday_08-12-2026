@@ -1,0 +1,17 @@
+
+.RData
+.Rhistory
+.Rproj.user/
+.Ruserdata
+
+# Temporary files
+*.tmp
+*.log
+
+# Quarto and R Markdown caches
+*_cache/
+*_files/
+.quarto/
+
+# Sensitive information
+.env
