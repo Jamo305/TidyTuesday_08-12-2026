@@ -1,0 +1,42 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBTdWJzZXR0aW5nIHRoZSBkYXRhIGFuZCBjb21iaW5pbmcgdGhlIHRleHQgZmllbGRzXG5lYnNfY2hlY2sgPC0gZWJzICU+JVxuICBzZWxlY3QoU25vLENFQlNfVkVSSUZJQ0FUSU9ORk9STV9ERVNDUklQVElPTiwgSEVCU19WRVJJRklDQVRJT05GT1JNX0RFU0NSSVBUSU9OKSB8PlxuICBtdXRhdGUoXG4gICAgZXZlbnRfdGV4dCA9IHN0cl90b19sb3dlcihcbiAgICAgIHBhc3RlKFxuICAgICAgICBjb2FsZXNjZShDRUJTX1ZFUklGSUNBVElPTkZPUk1fREVTQ1JJUFRJT04sIFwiXCIpLFxuICAgICAgICBjb2FsZXNjZShIRUJTX1ZFUklGSUNBVElPTkZPUk1fREVTQ1JJUFRJT04sIFwiXCIpLFxuICAgICAgICBzZXAgPSBcIiBcIlxuICAgICAgKVxuICAgICksXG4gICAgZXZlbnRfdGV4dCA9IHN0cl9zcXVpc2goZXZlbnRfdGV4dCkgICMgY2xlYW5pbmcgdXAgZXh0cmEgd2hpdGUtc3BhY2VzIGZyb20gZW1wdHkgcGllY2VzXG4gIClcblxuZGVzYzwtZWJzX2NoZWNrJGV2ZW50X3RleHQgI2lzb2xhdGluZyB0aGUgZXZlbnQgdGV4dFxuXG5gYGAifQ== -->
+
+```r
+# Subsetting the data and combining the text fields
+ebs_check <- ebs %>%
+  select(Sno,CEBS_VERIFICATIONFORM_DESCRIPTION, HEBS_VERIFICATIONFORM_DESCRIPTION) |>
+  mutate(
+    event_text = str_to_lower(
+      paste(
+        coalesce(CEBS_VERIFICATIONFORM_DESCRIPTION, \"\"),
+        coalesce(HEBS_VERIFICATIONFORM_DESCRIPTION, \"\"),
+        sep = \" \"
+      )
+    ),
+    event_text = str_squish(event_text)  # cleaning up extra white-spaces from empty pieces
+  )
+
+desc<-ebs_check$event_text #isolating the event text
+
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# Subsetting the data and combining the text fields
+ebs_check <- ebs %>%
+  select(Sno,CEBS_VERIFICATIONFORM_DESCRIPTION, HEBS_VERIFICATIONFORM_DESCRIPTION) |>
+  mutate(
+    event_text = str_to_lower(
+      paste(
+        coalesce(CEBS_VERIFICATIONFORM_DESCRIPTION, \"\"),
+        coalesce(HEBS_VERIFICATIONFORM_DESCRIPTION, \"\"),
+        sep = \" \"
+      )
+    ),
+    event_text = str_squish(event_text)  # cleaning up extra white-spaces from empty pieces
+  )
+
+desc<-ebs_check$event_text #isolating the event text
+
+```"

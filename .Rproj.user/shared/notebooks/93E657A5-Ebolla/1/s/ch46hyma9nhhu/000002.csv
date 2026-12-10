@@ -1,0 +1,65 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuc3RvbWFjaDwtZmluZF93b3JkX3ZhcmlhbnRzKGRlc2MsIHRhcmdldCA9IFwic3RvbWFjaFwiLCBtYXhfZGlzdCA9IDAuMikgJT4lXG4gIG11dGF0ZShzZW50ZW5jZSA9IGRlc2Nbcm93X2lkXSkgIFxudW5pcXVlKHN0b21hY2gkd29yZClcbmBgYCJ9 -->
+
+```r
+stomach<-find_word_variants(desc, target = \"stomach\", max_dist = 0.2) %>%
+  mutate(sentence = desc[row_id])  
+unique(stomach$word)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+stomach<-find_word_variants(desc, target = \"stomach\", max_dist = 0.2) %>%
+  mutate(sentence = desc[row_id])  
+unique(stomach$word)
+```"
+"1"," [1] \"stomach\"      \"stomache\"     \"stomachs\"     \"astomach\"     \"stomachak\"   
+ [6] \"stomaches\"    \"ststomach\"    \"stimach\"      \"stomachache\"  \"stomachaces\" 
+[11] \"stomachached\" \"stomachaches\" \"stom\"         \"tomachache\"   \"soa\"         
+[16] \"toa\"          \"som\"          \"tom\"         
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBzPC1jKCBcInN0b21hY2hcIiAgICAgLCBcInN0b21hY2hlXCIgICAgICAgLCAgXCJzdG9tYWNoc1wiICAgLCAgXCJhc3RvbWFjaFwiICAgICwgICBcInN0b21hY2hha1wiICAgLFxuIyAgICAgICBcInN0b21hY2hlc1wiICAgLCBcInN0c3RvbWFjaFwiICAgICAgLCAgXCJzdGltYWNoXCIgICAgLCAgXCJzdG9tYWNoYWNoZVwiICwgICBcInN0b21hY2hhY2VzXCIgLFxuIyAgICAgICBcInN0b21hY2hhY2hlZFwiLCBcInN0b21hY2hhY2hlc1wiICAgLCAgXCJ0b21hY2hhY2hlXCIpXG5cbnM8PC1jKFwic3RvbWFjaGFjaGVkXCIpXG5zdG9tYWNodHlwbyA8LXN0b21hY2ggfD4gXG4gIGZpbHRlcih3b3JkICVpbiUgcylcblxuc3RvbWFjaHR5cG8gfD4gXG4gIG11dGF0ZShoaWdobGlnaHRlZCA9IHN0cl9yZXBsYWNlX2FsbChcbiAgICBzZW50ZW5jZSxcbiAgICByZWdleChwYXN0ZTAoXCJcXFxcYlwiLCB3b3JkLCBcIlxcXFxiXCIpLCBpZ25vcmVfY2FzZSA9IFRSVUUpLFxuICAgIH5iZ1llbGxvdyRibGFjaygueClcbiAgKSkgfD4gXG4gIHB1bGwoaGlnaGxpZ2h0ZWQpIHw+IFxuICB3YWxrKH4gY2F0KC54LCBcIlxcblxcblwiKSlcbmBgYCJ9 -->
+
+```r
+# s<-c( \"stomach\"     , \"stomache\"       ,  \"stomachs\"   ,  \"astomach\"    ,   \"stomachak\"   ,
+#       \"stomaches\"   , \"ststomach\"      ,  \"stimach\"    ,  \"stomachache\" ,   \"stomachaces\" ,
+#       \"stomachached\", \"stomachaches\"   ,  \"tomachache\")
+
+s<<-c(\"stomachached\")
+stomachtypo <-stomach |> 
+  filter(word %in% s)
+
+stomachtypo |> 
+  mutate(highlighted = str_replace_all(
+    sentence,
+    regex(paste0(\"\\b\", word, \"\\b\"), ignore_case = TRUE),
+    ~bgYellow$black(.x)
+  )) |> 
+  pull(highlighted) |> 
+  walk(~ cat(.x, \"\n\n\"))
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# s<-c( \"stomach\"     , \"stomache\"       ,  \"stomachs\"   ,  \"astomach\"    ,   \"stomachak\"   ,
+#       \"stomaches\"   , \"ststomach\"      ,  \"stimach\"    ,  \"stomachache\" ,   \"stomachaces\" ,
+#       \"stomachached\", \"stomachaches\"   ,  \"tomachache\")
+
+s<<-c(\"stomachached\")
+stomachtypo <-stomach |> 
+  filter(word %in% s)
+
+stomachtypo |> 
+  mutate(highlighted = str_replace_all(
+    sentence,
+    regex(paste0(\"\\b\", word, \"\\b\"), ignore_case = TRUE),
+    ~bgYellow$black(.x)
+  )) |> 
+  pull(highlighted) |> 
+  walk(~ cat(.x, \"\n\n\"))
+```"
+"1","death of 17 year old after stomachached and diorhea of blood.he developed complications at the nigth of sunday.on wee hours of monday they were rushed to pgh nakuru with his brothers17year and 12years .he passed on while on treatment yesterday 17 may 2024.while undergoing treatment. the second 17 years old brother also had complains of stomachache,and vomitting he is also admitted at pgh nakuru undergoing treatment. the other younger brother 1i also admitted in pgh with complains of stomachache and constipation.he is 12years.male. its reported that the three of them had gone to salgaa on sunday and came back in the everning only to develop complications at night .its unknown of what they might have consumed while in salgaa,may be investigations can be carried out. all of them belong to one household,in gitira /doloraine village in kware unit. 
+"

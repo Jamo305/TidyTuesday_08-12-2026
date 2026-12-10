@@ -1,0 +1,230 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyMjIERpZmZpY3VsdHkgaW4gYnJlYXRoaW5nXG5yZXN1bHQgPC0gZmluZF9waHJhc2VfdmFyaWFudHMyKFxuICBkZXNjLFxuICBjb25jZXB0cyA9IGxpc3QoXG4gICAgZGlmZmljdWx0eSA9IGMoXCJkaWZmaWN1bHR5XCIsIFwiZGlmZmljdWx0XCIsIFwiZGlmaWN1bHR5XCIsIFwiZGlmaWN1bHRcIiksXG4gICAgYnJlYXRoaW5nICA9IGMoXCJicmVhdGhpbmdcIiwgIFwiYnJlYXRpbmdcIiwgICAgIFwiYnJldGhpbmdcIiApXG4gICksXG4gIG1heF9kaXN0ID0gMC4yLFxuICB3aW5kb3cgPSA2XG4pXG5cbmJyZWF0aGluZ19oaXRzIDwtIHJlc3VsdCRoaXRzXG50b2tlbnNfYWxsICAgICA8LSByZXN1bHQkdG9rZW5zXG5cbiMgLS0tLSBmYXN0IHBocmFzZSByZWNvbnN0cnVjdGlvbiB2aWEgam9pbiwgbm8gcm93d2lzZS9zdHJfZXh0cmFjdF9hbGwgLS0tLVxucmFuZ2VzIDwtIGJyZWF0aGluZ19oaXRzICU+JVxuICBncm91cF9ieShyb3dfaWQsIHNlbnRlbmNlKSAlPiVcbiAgc3VtbWFyaXNlKHN0YXJ0ID0gbWluKHBvcyksIGVuZCA9IG1heChwb3MpLCAuZ3JvdXBzID0gXCJkcm9wXCIpXG5cbmJyZWF0aGluZ19waHJhc2VzIDwtIHJhbmdlcyAlPiVcbiAgbGVmdF9qb2luKFxuICAgIHRva2Vuc19hbGwgJT4lIHNlbGVjdChyb3dfaWQsIHBvcywgd29yZCksICAgIyBkcm9wIHNlbnRlbmNlIGhlcmVcbiAgICBieSA9IFwicm93X2lkXCIsXG4gICAgcmVsYXRpb25zaGlwID0gXCJtYW55LXRvLW1hbnlcIlxuICApICU+JVxuICBmaWx0ZXIocG9zID49IHN0YXJ0LCBwb3MgPD0gZW5kKSAlPiVcbiAgYXJyYW5nZShyb3dfaWQsIHBvcykgJT4lXG4gIGdyb3VwX2J5KHJvd19pZCwgc2VudGVuY2UpICU+JVxuICBzdW1tYXJpc2UocGhyYXNlID0gcGFzdGUod29yZCwgY29sbGFwc2UgPSBcIiBcIiksIC5ncm91cHMgPSBcImRyb3BcIilcblxuYnJlYXRoaW5nX3BocmFzZXMgJT4lIGNvdW50KHBocmFzZSwgc29ydCA9IFRSVUUpICU+JSBwcmludChuID0gNTApXG5gYGAifQ== -->
+
+```r
+### Difficulty in breathing
+result <- find_phrase_variants2(
+  desc,
+  concepts = list(
+    difficulty = c(\"difficulty\", \"difficult\", \"dificulty\", \"dificult\"),
+    breathing  = c(\"breathing\",  \"breating\",     \"brething\" )
+  ),
+  max_dist = 0.2,
+  window = 6
+)
+
+breathing_hits <- result$hits
+tokens_all     <- result$tokens
+
+# ---- fast phrase reconstruction via join, no rowwise/str_extract_all ----
+ranges <- breathing_hits %>%
+  group_by(row_id, sentence) %>%
+  summarise(start = min(pos), end = max(pos), .groups = \"drop\")
+
+breathing_phrases <- ranges %>%
+  left_join(
+    tokens_all %>% select(row_id, pos, word),   # drop sentence here
+    by = \"row_id\",
+    relationship = \"many-to-many\"
+  ) %>%
+  filter(pos >= start, pos <= end) %>%
+  arrange(row_id, pos) %>%
+  group_by(row_id, sentence) %>%
+  summarise(phrase = paste(word, collapse = \" \"), .groups = \"drop\")
+
+breathing_phrases %>% count(phrase, sort = TRUE) %>% print(n = 50)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+### Difficulty in breathing
+result <- find_phrase_variants2(
+  desc,
+  concepts = list(
+    difficulty = c(\"difficulty\", \"difficult\", \"dificulty\", \"dificult\"),
+    breathing  = c(\"breathing\",  \"breating\",     \"brething\" )
+  ),
+  max_dist = 0.2,
+  window = 6
+)
+
+breathing_hits <- result$hits
+tokens_all     <- result$tokens
+
+# ---- fast phrase reconstruction via join, no rowwise/str_extract_all ----
+ranges <- breathing_hits %>%
+  group_by(row_id, sentence) %>%
+  summarise(start = min(pos), end = max(pos), .groups = \"drop\")
+
+breathing_phrases <- ranges %>%
+  left_join(
+    tokens_all %>% select(row_id, pos, word),   # drop sentence here
+    by = \"row_id\",
+    relationship = \"many-to-many\"
+  ) %>%
+  filter(pos >= start, pos <= end) %>%
+  arrange(row_id, pos) %>%
+  group_by(row_id, sentence) %>%
+  summarise(phrase = paste(word, collapse = \" \"), .groups = \"drop\")
+
+breathing_phrases %>% count(phrase, sort = TRUE) %>% print(n = 50)
+```"
+"1","# A tibble: 12 × 2
+   phrase                                  n
+   <chr>                               <int>
+ 1 difficulty in breathing                31
+ 2 difficult in breathing                  7
+ 3 difficulties in breathing               4
+ 4 breathing difficulties                  3
+ 5 breathing difficulty                    1
+ 6 didifficulty in breathing               1
+ 7 diffici in breathing                    1
+ 8 difficult breathing                     1
+ 9 difficult in breathing while being      1
+10 difficulty in brething                  1
+11 dificult in breathing                   1
+12 realizing some payment difficulties     1
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyAtLS0tIDYuIGhpZ2hsaWdodCBtYXRjaGVkIHdvcmRzIGluIGNvbnRleHQgLS0tLVxuYnJlYXRoaW5nX2hpdHMgJT4lXG4gIGdyb3VwX2J5KHJvd19pZCwgc2VudGVuY2UpICU+JVxuICBzdW1tYXJpc2Uod29yZHMgPSBsaXN0KHVuaXF1ZSh3b3JkKSksIC5ncm91cHMgPSBcImRyb3BcIikgJT4lXG4gIG11dGF0ZShoaWdobGlnaHRlZCA9IHBtYXBfY2hyKGxpc3Qoc2VudGVuY2UsIHdvcmRzKSwgZnVuY3Rpb24ocywgd3MpIHtcbiAgICBmb3IgKHcgaW4gd3MpIHtcbiAgICAgIHMgPC0gc3RyX3JlcGxhY2VfYWxsKHMsIHJlZ2V4KHBhc3RlMChcIlxcXFxiXCIsIHcsIFwiXFxcXGJcIiksIGlnbm9yZV9jYXNlID0gVFJVRSksXG4gICAgICAgICAgICAgICAgICAgICAgICAgICBiZ1llbGxvdyRibGFjayh3KSlcbiAgICB9XG4gICAgc1xuICB9KSkgJT4lXG4gIHB1bGwoaGlnaGxpZ2h0ZWQpICU+JVxuICB3YWxrKH5jYXQoLngsIFwiXFxuXFxuXCIpKVxuYGBgIn0= -->
+
+```r
+# ---- 6. highlight matched words in context ----
+breathing_hits %>%
+  group_by(row_id, sentence) %>%
+  summarise(words = list(unique(word)), .groups = \"drop\") %>%
+  mutate(highlighted = pmap_chr(list(sentence, words), function(s, ws) {
+    for (w in ws) {
+      s <- str_replace_all(s, regex(paste0(\"\\b\", w, \"\\b\"), ignore_case = TRUE),
+                           bgYellow$black(w))
+    }
+    s
+  })) %>%
+  pull(highlighted) %>%
+  walk(~cat(.x, \"\n\n\"))
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# ---- 6. highlight matched words in context ----
+breathing_hits %>%
+  group_by(row_id, sentence) %>%
+  summarise(words = list(unique(word)), .groups = \"drop\") %>%
+  mutate(highlighted = pmap_chr(list(sentence, words), function(s, ws) {
+    for (w in ws) {
+      s <- str_replace_all(s, regex(paste0(\"\\b\", w, \"\\b\"), ignore_case = TRUE),
+                           bgYellow$black(w))
+    }
+    s
+  })) %>%
+  pull(highlighted) %>%
+  walk(~cat(.x, \"\n\n\"))
+```"
+"1","increased number in pediatrics with breathing difficulties 
+
+in uganga village , josephine atieno oula died due difficult in breathing 
+
+13 children at nbu who have congested chest and difficulty in breathing. 
+
+a 37 year old woman died suddenly after complaining of difficulty in breathing. she was first rushed to manyuanda hc and later referred to madiany sub county where she was again referred to bondo sub county hospital where she unfortunately did not make it. 
+
+an elderly man passed on at mahinga village after he developed difficulties in breathing 
+
+18years man had difficult in breathing while being rushed to the hospital died on the way. 
+
+7 under five children presenting with fever and difficulty in breathing at siteko b village mayenje a cu 
+
+dr yego presented with history of cough , difficulty in breathing after managing a patient with the same symptoms in outpatient 3 days ago 
+
+a 64 year old at sururu died as a result of difficult in breathing 
+
+3 people presenting with difficulty in breathing, chest pains at magogoni 
+
+2 children presenting with difficulty in breathing, fever and loss of appetite at kadongo 
+
+death of a 70 year old at magodoroni moments before her death she complained of headache, difficulty in breathing 
+
+death of 1 week baby due to difficulties in breathing. 
+
+death of a 20 year old lady at magodoroni during her last moments she had difficulty in breathing 
+
+two people from the same family are having dificult in breathing 
+
+5 people presenting with hotness of body, difficulty in breathing 
+
+two patients presented with a complain of difficulty in breathing.(children under five years had chest congestion) 
+
+a neonate of 2weeks old died after some sudden difficulties in breathing 
+
+a child female aged 1 year and 6 months had cough and difficulty in breathing and was referred but later came back home but died.in mortuary now 
+
+more than 20 goats have died after they developed breathing difficulties in kambi somali village if gilgil ward. 
+
+9months old child came with history of running nose,cough,hotness of the body and diffici in breathing, plan was to admit,fhg,uecs 
+
+chp from anjuki cu reported that in rwerea village there are more than six both adults and under five years old with chest pain, difficult in breathing 
+
+a one year three months child was brought by the mother in the hospital with complains of 9days cough hotness of body ,generalized body rashes,reddenss of the eyes, difficulty in breathing,he has not received the 9months vaccine,plan,admit,full haemogram,oxygen supplementation,vitamin a,xpen, gentamycin,paracetamol intravenous 
+
+death of male child 2weeks old. the baby had difficulties in breathing, fevers. 
+
+a death report. client was asthmatic and passed on in kocholia while undergoing treatment. complained of difficulty in breathing. 
+
+chp from nthangathi cu reported that a man aged fifty nine years old died on the way to charia hospital with complain of difficult in breathing and severe headache for the last three days 
+
+a child aged 2yr died at duro village. she had a cute difficulty in breathing. 
+
+dry cough no difficulty in breathing, no fever 
+
+dry coughing, no fever no difficulty in breathing 
+
+a 21 day old baby who was born with breathing difficulty and has been surviving on oxygen died 
+
+dry cough no difficulty in breathing 
+
+female 1 month died due difficulty in breathing on 19/10/2024 buried today 
+
+child female aged 9 days referred with difficulty in breathing 
+
+a woman died in huruma village after developing difficulty in breathing she was rushed in private clinic and later died. 
+
+a youth of about 23 years old from osiri village is said to have borrowed 10000 shillings from a firm with a name kichita and later ran away after realizing some payment difficulties. the firm then faced the mother of boy,collecting all the household belongings and going away. this happened on 11/11/2024 at around 1731 hours. 
+
+5 pt presented with hx of difficult in breathing,fever, cyanosis 
+
+didifficulty in breathing 
+
+difficulty in breathing 
+
+difficulty in breathing 
+
+difficulty in breathing 
+
+difficulty in breathing 
+
+difficulty in breathing 
+
+coughing and difficult in breathing at magarini market . the cases have majorly been reported in the morning hours 
+
+more than four adults from atumbi village were reported presentinng cold,coygh, chest painans and difficulty in brething, 
+
+2 children had difficulty in breathing 
+
+a death case has been reported from komia a village. a child of 5 months pass as a result of difficulty in breathing. this happened on 20/1/2025. 
+
+20 students from kimathi secondary school presented to the facility with with the signals:- difficulty in breathing, cough, dizziness, 4 of them brought in unconscious after inhaling teargas that was thrown in the school compound by police who were controlling demonstrators 
+
+more patients with chest pains, difficulty in breathing,fever, general malaise,joint pains, headache and throat pain 
+
+people presenting with high fever running nose dry cough, difficult in breathing 
+
+one person representing high fever snd breathing difficulties 
+
+death of a 9month old baby who was reported to have been having convulsions and difficulty in breathing. 
+
+samuel ochieng obongo aged 38 years. a resident of luoka village. died as a result of difficulty in breathing. 
+
+severe malnutrition and severe anaemia and difficult breathing 
+"

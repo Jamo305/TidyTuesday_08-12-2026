@@ -1,0 +1,60 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBGaW5kaW5nIG1pc3NwZWxsZWQgdm9taXRpbmcgd29yZHMgXG52b21pdGluZzwtZmluZF93b3JkX3ZhcmlhbnRzKGRlc2MsIHRhcmdldCA9IFwidm9taXRpbmdcIiwgcHJlZml4ID0gXCJ2b21cIiwgbWF4X2Rpc3QgPSAwLjI1KSB8PiBcbiAgbXV0YXRlKHNlbnRlbmNlID0gZGVzY1tyb3dfaWRdKSBcbnVuaXF1ZSh2b21pdGluZyR3b3JkKSAjYWN0dWFsIHVuaXF1ZSB3b3JkcyBhcyB0aGV5IGFwcGVhciBpbiB0aGUgdGV4dCBmaWVsc1xuXG52PC1jKFwidm9taXRpbmdcIiAgICAgICAsICBcInZvbWl0dGluZ1wiICAgICAgICwgXCJ2b21taXRpbmdcIiAgICAgICAgICAsIFwidm9tbWl0dGluZ1wiICAsICAgXCJ2b21pbmdcIiAgICAgICAgICAsICAgICAgICAgICAgICAgICAgICAgICAgXG4gICAgIFwidm9tbW9pdHRpbmdcIiAgICAsICBcInZvbWl0aW5nLm9uZVwiICAgICwgXCJ2b21pdHRpbsSjXCIgICAgICAgICAgLCBcInZvbW1pdHRpblwiICAgLCAgIFwidm9taXRcIiAgICAgICAgICAgLCAgICAgICAgICAgICAgICAgICAgICAgXG4gICAgIFwidm9taXRpbmcuc3Rvb2xcIiAsICBcInZvbWl0c1wiICAgICAgICAgICwgXCJ2b21pdGluZy5zYWxtb25lbGxhXCIsIFwidm9taXRlZFwiICAgICAsICAgXCJ2b21pdHVzXCIgICAgICAgICAsICAgXG4gICAgIFwidm9tbWl0ZWRcIiAgICAgICAsICBcInZvbWl0dG5nXCIgICAgICAgICwgXCJ2b21taXRuZ1wiICAgICAgICAgICAsIFwidm9tdGluZ1wiICAgICAsICAgXCJ2b21pdGluZy50aGV5XCIgICAsXG4gICAgIFwidm9tZXRpbmdcIiAgICAgICAsICBcInZvbW1pbmdcIilcblxuXG52b21pdF90eXBvPC12b21pdGluZyB8PlxuICBmaWx0ZXIod29yZCAlaW4lICB2KVxuXG4jSGlnaGxpZ2h0aW5nIHZvbWl0aW5nIHR5cG9zIGZvciB2ZXJpZmljYXRpb25cbnZvbWl0X3R5cG8gfD4gXG4gIG11dGF0ZShoaWdobGlnaHRlZCA9IHN0cl9yZXBsYWNlX2FsbChcbiAgICBzZW50ZW5jZSxcbiAgICByZWdleChwYXN0ZTAoXCJcXFxcYlwiLCB3b3JkLCBcIlxcXFxiXCIpLCBpZ25vcmVfY2FzZSA9IFRSVUUpLFxuICAgIH4gYmdZZWxsb3ckYmxhY2soLngpXG4gICkpfD4gXG4gIHB1bGwoaGlnaGxpZ2h0ZWQpfD5cbiAgd2FsayggfiBjYXQoLngsIFwiXFxuXFxuXCIpKVxuXG5gYGAifQ== -->
+
+```r
+# Finding misspelled vomiting words 
+vomiting<-find_word_variants(desc, target = \"vomiting\", prefix = \"vom\", max_dist = 0.25) |> 
+  mutate(sentence = desc[row_id]) 
+unique(vomiting$word) #actual unique words as they appear in the text fiels
+
+v<-c(\"vomiting\"       ,  \"vomitting\"       , \"vommiting\"          , \"vommitting\"  ,   \"voming\"          ,                        
+     \"vommoitting\"    ,  \"vomiting.one\"    , \"vomittinģ\"          , \"vommittin\"   ,   \"vomit\"           ,                       
+     \"vomiting.stool\" ,  \"vomits\"          , \"vomiting.salmonella\", \"vomited\"     ,   \"vomitus\"         ,   
+     \"vommited\"       ,  \"vomittng\"        , \"vommitng\"           , \"vomting\"     ,   \"vomiting.they\"   ,
+     \"vometing\"       ,  \"vomming\")
+
+
+vomit_typo<-vomiting |>
+  filter(word %in%  v)
+
+#Highlighting vomiting typos for verification
+vomit_typo |> 
+  mutate(highlighted = str_replace_all(
+    sentence,
+    regex(paste0(\"\\b\", word, \"\\b\"), ignore_case = TRUE),
+    ~ bgYellow$black(.x)
+  ))|> 
+  pull(highlighted)|>
+  walk( ~ cat(.x, \"\n\n\"))
+
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# Finding misspelled vomiting words 
+vomiting<-find_word_variants(desc, target = \"vomiting\", prefix = \"vom\", max_dist = 0.25) |> 
+  mutate(sentence = desc[row_id]) 
+unique(vomiting$word) #actual unique words as they appear in the text fiels
+
+v<-c(\"vomiting\"       ,  \"vomitting\"       , \"vommiting\"          , \"vommitting\"  ,   \"voming\"          ,                        
+     \"vommoitting\"    ,  \"vomiting.one\"    , \"vomittinģ\"          , \"vommittin\"   ,   \"vomit\"           ,                       
+     \"vomiting.stool\" ,  \"vomits\"          , \"vomiting.salmonella\", \"vomited\"     ,   \"vomitus\"         ,   
+     \"vommited\"       ,  \"vomittng\"        , \"vommitng\"           , \"vomting\"     ,   \"vomiting.they\"   ,
+     \"vometing\"       ,  \"vomming\")
+
+
+vomit_typo<-vomiting |>
+  filter(word %in%  v)
+
+#Highlighting vomiting typos for verification
+vomit_typo |> 
+  mutate(highlighted = str_replace_all(
+    sentence,
+    regex(paste0(\"\\b\", word, \"\\b\"), ignore_case = TRUE),
+    ~ bgYellow$black(.x)
+  ))|> 
+  pull(highlighted)|>
+  walk( ~ cat(.x, \"\n\n\"))
+
+```"

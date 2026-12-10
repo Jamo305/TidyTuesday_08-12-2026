@@ -1,0 +1,126 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuXG5cbiM9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT1cbiAjIGFzc2Vzc2luZyBhbmQgaXNvbGF0aW5nIHNpbmdsZSB3b3JkIHR5cG9zIGluIHRoZSBmcmVlIHRleHRzXG4jPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09XG5cbiMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyNcbiNEZWZpbmluZyBhIGZ1bmN0aW9uIHRvIGRldGVjdCBzcGVsbGluZyBlcnJvcnMgaW4gdGhlIGZyZWUgdGV4dFxuIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjI1xuXG5maW5kX3dvcmRfdmFyaWFudHMgPC0gZnVuY3Rpb24oZGVzYyxcbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB0YXJnZXQgICAgICA9IE5VTEwsXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcHJlZml4ICAgICAgPSBOVUxMLFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIG1heF9kaXN0ICAgID0gMC4xNSxcbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBtZXRob2QgICAgICA9IFwiandcIixcbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBtaW5fbGVuZ3RoICA9IDMpIHtcbiAgXG4gIGlmIChpcy5udWxsKHRhcmdldCkgJiYgaXMubnVsbChwcmVmaXgpKSB7XG4gICAgc3RvcChcIlByb3ZpZGUgYXQgbGVhc3QgYSBgdGFyZ2V0YCB3b3JkIG9yIGEgYHByZWZpeGAuXCIpXG4gIH1cbiAgXG4gIHdvcmRzX2RmIDwtIHRpYmJsZShyb3dfaWQgPSBzZXFfYWxvbmcoZGVzYyksIHRleHQgPSBkZXNjKSAlPiVcbiAgICBmaWx0ZXIoIWlzLm5hKHRleHQpLCB0ZXh0ICE9IFwiXCIpICU+JVxuICAgIHVubmVzdF90b2tlbnMod29yZCwgdGV4dCkgJT4lXG4gICAgZmlsdGVyKG5jaGFyKHdvcmQpID49IG1pbl9sZW5ndGgpXG4gIFxuICB1bmlxdWVfd29yZHMgPC0gdW5pcXVlKHdvcmRzX2RmJHdvcmQpXG4gIFxuICBjYW5kaWRhdGVzIDwtIHRpYmJsZSh3b3JkID0gdW5pcXVlX3dvcmRzKVxuICBcbiAgaWYgKCFpcy5udWxsKHByZWZpeCkpIHtcbiAgICBjYW5kaWRhdGVzIDwtIGNhbmRpZGF0ZXMgJT4lXG4gICAgICBmaWx0ZXIoc3RyX3N0YXJ0cyh3b3JkLCBzdHJfdG9fbG93ZXIocHJlZml4KSkpXG4gIH1cbiAgXG4gIGlmICghaXMubnVsbCh0YXJnZXQpKSB7XG4gICAgY2FuZGlkYXRlcyA8LSBjYW5kaWRhdGVzICU+JVxuICAgICAgbXV0YXRlKGRpc3QgPSBzdHJpbmdkaXN0KHdvcmQsIHN0cl90b19sb3dlcih0YXJnZXQpLCBtZXRob2QgPSBtZXRob2QpKSAlPiVcbiAgICAgIGZpbHRlcihkaXN0IDw9IG1heF9kaXN0KVxuICB9IGVsc2Uge1xuICAgIGNhbmRpZGF0ZXMgPC0gY2FuZGlkYXRlcyAlPiVcbiAgICAgIG11dGF0ZShkaXN0ID0gTkFfcmVhbF8pICAgIyBhbHdheXMgaGF2ZSBhIGRpc3QgY29sdW1uLCBldmVuIGlmIHVudXNlZFxuICB9XG4gIFxuICBjYW5kaWRhdGVzIDwtIGNhbmRpZGF0ZXMgJT4lIGFycmFuZ2UoZGlzdClcbiAgXG4gIGlmIChucm93KGNhbmRpZGF0ZXMpID09IDApIHtcbiAgICBtZXNzYWdlKFwiTm8gbWF0Y2hlcyBmb3VuZC5cIilcbiAgICByZXR1cm4odGliYmxlKHJvd19pZCA9IGludGVnZXIoKSwgd29yZCA9IGNoYXJhY3RlcigpLCBkaXN0ID0gZG91YmxlKCkpKVxuICB9XG4gIFxuICB3b3Jkc19kZiAlPiVcbiAgICBpbm5lcl9qb2luKGNhbmRpZGF0ZXMsIGJ5ID0gXCJ3b3JkXCIpICU+JVxuICAgIGRpc3RpbmN0KHJvd19pZCwgd29yZCwgZGlzdCkgJT4lXG4gICAgYXJyYW5nZShkaXN0KVxufVxuXG5cbmBgYCJ9 -->
+
+```r
+
+
+#===============================================================
+ # assessing and isolating single word typos in the free texts
+#===============================================================
+
+######################################################################
+#Defining a function to detect spelling errors in the free text
+######################################################################
+
+find_word_variants <- function(desc,
+                               target      = NULL,
+                               prefix      = NULL,
+                               max_dist    = 0.15,
+                               method      = \"jw\",
+                               min_length  = 3) {
+  
+  if (is.null(target) && is.null(prefix)) {
+    stop(\"Provide at least a `target` word or a `prefix`.\")
+  }
+  
+  words_df <- tibble(row_id = seq_along(desc), text = desc) %>%
+    filter(!is.na(text), text != \"\") %>%
+    unnest_tokens(word, text) %>%
+    filter(nchar(word) >= min_length)
+  
+  unique_words <- unique(words_df$word)
+  
+  candidates <- tibble(word = unique_words)
+  
+  if (!is.null(prefix)) {
+    candidates <- candidates %>%
+      filter(str_starts(word, str_to_lower(prefix)))
+  }
+  
+  if (!is.null(target)) {
+    candidates <- candidates %>%
+      mutate(dist = stringdist(word, str_to_lower(target), method = method)) %>%
+      filter(dist <= max_dist)
+  } else {
+    candidates <- candidates %>%
+      mutate(dist = NA_real_)   # always have a dist column, even if unused
+  }
+  
+  candidates <- candidates %>% arrange(dist)
+  
+  if (nrow(candidates) == 0) {
+    message(\"No matches found.\")
+    return(tibble(row_id = integer(), word = character(), dist = double()))
+  }
+  
+  words_df %>%
+    inner_join(candidates, by = \"word\") %>%
+    distinct(row_id, word, dist) %>%
+    arrange(dist)
+}
+
+
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+
+
+#===============================================================
+ # assessing and isolating single word typos in the free texts
+#===============================================================
+
+######################################################################
+#Defining a function to detect spelling errors in the free text
+######################################################################
+
+find_word_variants <- function(desc,
+                               target      = NULL,
+                               prefix      = NULL,
+                               max_dist    = 0.15,
+                               method      = \"jw\",
+                               min_length  = 3) {
+  
+  if (is.null(target) && is.null(prefix)) {
+    stop(\"Provide at least a `target` word or a `prefix`.\")
+  }
+  
+  words_df <- tibble(row_id = seq_along(desc), text = desc) %>%
+    filter(!is.na(text), text != \"\") %>%
+    unnest_tokens(word, text) %>%
+    filter(nchar(word) >= min_length)
+  
+  unique_words <- unique(words_df$word)
+  
+  candidates <- tibble(word = unique_words)
+  
+  if (!is.null(prefix)) {
+    candidates <- candidates %>%
+      filter(str_starts(word, str_to_lower(prefix)))
+  }
+  
+  if (!is.null(target)) {
+    candidates <- candidates %>%
+      mutate(dist = stringdist(word, str_to_lower(target), method = method)) %>%
+      filter(dist <= max_dist)
+  } else {
+    candidates <- candidates %>%
+      mutate(dist = NA_real_)   # always have a dist column, even if unused
+  }
+  
+  candidates <- candidates %>% arrange(dist)
+  
+  if (nrow(candidates) == 0) {
+    message(\"No matches found.\")
+    return(tibble(row_id = integer(), word = character(), dist = double()))
+  }
+  
+  words_df %>%
+    inner_join(candidates, by = \"word\") %>%
+    distinct(row_id, word, dist) %>%
+    arrange(dist)
+}
+
+
+```"

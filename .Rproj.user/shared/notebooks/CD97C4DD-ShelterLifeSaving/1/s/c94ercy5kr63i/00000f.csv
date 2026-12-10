@@ -1,0 +1,5 @@
+"0",""
+"0","# Counting the gaps in the bounds to  confirm the share of us gap percentage"
+"0","shelter_lifesaving %>%"
+"0","  mutate(has_lt = str_detect(share_of_us_gap_pct, ""<"")) %>%"
+"0","  count(gap_is_upper_bound, has_lt)"

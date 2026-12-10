@@ -1,0 +1,16 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuI0xvYWRpbmcgdGhlIGRhdGFcbnNldHdkKFwiQzovVXNlcnMvdXNlci9Eb2N1bWVudHMvSi5tIERvYy9UYXNrc1wiKVxuZWJzPC1yZWFkLmNzdihcImVic190YXNrc19tYXlfMjAyNV9JbnRlcm5QcmFjdGljZS5jc3ZcIilcbmBgYCJ9 -->
+
+```r
+#Loading the data
+setwd(\"C:/Users/user/Documents/J.m Doc/Tasks\")
+ebs<-read.csv(\"ebs_tasks_may_2025_InternPractice.csv\")
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+#Loading the data
+setwd(\"C:/Users/user/Documents/J.m Doc/Tasks\")
+ebs<-read.csv(\"ebs_tasks_may_2025_InternPractice.csv\")
+```"

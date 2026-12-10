@@ -1,0 +1,6 @@
+"0","# Checking any rows that failed to convert?"
+"0","shelter_lifesaving %>% filter(is.na(share_num)) %>% select(state, share_of_us_gap_pct) %>% print()"
+"1","[38;5;246m# A tibble: 0 × 2[39m
+"
+"1","[38;5;246m# ℹ 2 variables: state <chr>, share_of_us_gap_pct <chr>[39m
+"

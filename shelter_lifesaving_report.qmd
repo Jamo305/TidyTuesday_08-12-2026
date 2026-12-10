@@ -1,0 +1,227 @@
+---
+title: "Where Is America's Shelter Lifesaving Gap Concentrated?"
+subtitle: "TidyTuesday 2026, week 49: Best Friends Animal Society 2025 state rankings"
+author: "James Odhiambo"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    theme: cosmo
+    embed-resources: true
+execute:
+  echo: false      # hide code in the report; change to true (or use code-fold) to show it
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+# ---- Setup: packages and data (runs, but nothing is shown) ----
+library(tidytuesdayR)
+library(tidyverse)
+library(usmap)
+library(scales)
+library(knitr)
+
+tuesdata <- tidytuesdayR::tt_load(2026, week = 49)
+shelter_lifesaving <- tuesdata$shelter_lifesaving
+```
+
+```{r}
+#| include: false
+# ---- Cleaning ----
+shelter_lifesaving <- shelter_lifesaving %>%
+  mutate(
+    # "<0.1" style entries: flag them, strip the "<", then use half the limit
+    below_limit = str_detect(share_of_us_gap_pct, "^\\s*<"),
+    share_num   = as.numeric(str_remove(share_of_us_gap_pct, "^\\s*<")),
+    share_num   = if_else(below_limit, share_num / 2, share_num),
+
+    # share calculated from the numeric gap (used as a cross-check)
+    share_calc  = round(gap / sum(gap, na.rm = TRUE) * 100, 2),
+
+    # save_rate as a percentage whether stored as 0-1 or 0-100
+    save_num = readr::parse_number(as.character(save_rate)),
+    save_pct = if (max(save_num, na.rm = TRUE) <= 1) save_num * 100 else save_num
+  )
+
+# Cross-check: reported share vs calculated share (should be close)
+max_diff <- shelter_lifesaving %>%
+  filter(!below_limit) %>%
+  summarise(m = max(abs(share_num - share_calc), na.rm = TRUE)) %>%
+  pull(m)
+
+n_states      <- nrow(shelter_lifesaving)
+n_upper_bound <- sum(shelter_lifesaving$gap_is_upper_bound, na.rm = TRUE)
+n_save_rate   <- sum(!is.na(shelter_lifesaving$save_pct))
+total_gap     <- sum(shelter_lifesaving$gap, na.rm = TRUE)
+median_gap    <- median(shelter_lifesaving$gap, na.rm = TRUE)
+mean_gap      <- mean(shelter_lifesaving$gap, na.rm = TRUE)
+nokill_states <- shelter_lifesaving %>% filter(no_kill_statewide) %>% pull(state)
+```
+
+```{r}
+#| include: false
+# ---- Pareto data ----
+pareto <- shelter_lifesaving %>%
+  arrange(desc(gap)) %>%
+  mutate(
+    cum_share = cumsum(gap) / sum(gap, na.rm = TRUE) * 100,
+    state = fct_inorder(state)
+  ) %>%
+  slice_head(n = 12)
+
+top_state       <- as.character(pareto$state[1])
+top_state_gap   <- pareto$gap[1]
+top3_share      <- pareto$cum_share[3]
+top12_share     <- pareto$cum_share[12]
+top3_names      <- paste(as.character(pareto$state[1:3]), collapse = ", ")
+```
+
+```{r}
+#| include: false
+# ---- Per-capita data ----
+pop_col <- tail(grep("^pop_", names(statepop), value = TRUE), 1)  # latest population column
+
+map_data <- shelter_lifesaving %>%
+  left_join(statepop %>% select(full, pop = all_of(pop_col)), by = c("state" = "full")) %>%
+  mutate(gap_per_1000 = gap / pop * 1000)
+
+unmatched <- map_data %>% filter(is.na(pop)) %>% pull(state)
+
+top_pc <- map_data %>% arrange(desc(gap_per_1000)) %>% slice_head(n = 5)
+raw_rank_of_top_pc <- rank(-map_data$gap, ties.method = "min")[map_data$state == top_pc$state[1]]
+```
+
+# Summary
+
+Shelters across the United States need to save an additional **`r comma(total_gap)` pets** to reach a 90% save rate. This gap is very uneven. The largest single gap is in **`r top_state`** (about `r comma(top_state_gap)` pets), and the 12 states with the biggest gaps together account for roughly **`r round(top12_share)`%** of the national total. Raw counts mostly reflect state size, so adjusting for population changes the picture: **`r top_pc$state[1]`** has the heaviest burden per person (about `r round(top_pc$gap_per_1000[1], 1)` pets per 1,000 residents) even though it ranks only `r raw_rank_of_top_pc` in raw numbers. Only `r length(nokill_states)` states are classed as no-kill statewide, and none of them has a remaining gap.
+
+# Data and background
+
+The data come from the Best Friends Animal Society's 2025 state rankings, released through TidyTuesday (week 49 of 2026). Each row is a state (or DC), `r n_states` rows in total. The main variables are:
+
+- **gap:** the number of additional pets that must be saved for the state to reach a 90% save rate.
+- **share_of_us_gap_pct:** the state's share of the national gap.
+- **no_kill_statewide:** whether the state is classed as no-kill statewide.
+- **save_rate:** the state's save rate, which is reported for only `r n_save_rate` of the `r n_states` states.
+
+# Data cleaning
+
+- **Shares reported as "<" values.** A few shares were reported as limits (for example "<0.1"). I flagged these and used half the limit as an approximate value. The reported shares were cross-checked against shares calculated from the gap, and the largest difference was `r round(max_diff, 2)` percentage points.
+- **Upper-bound gaps.** For `r n_upper_bound` states the gap is only reported as an upper bound, so totals that include them may be slightly overstated.
+- **Save rate.** Save rate was converted to a percentage. It is missing for `r n_states - n_save_rate` states, which limits what can be said about it (see below).
+- **Population.** State populations from the `usmap` package were joined to compute gaps per 1,000 people. `r if (length(unmatched) == 0) "All states matched." else paste("Unmatched states:", paste(unmatched, collapse = ", "))`
+
+# Findings
+
+## 1. The gap is concentrated in a small group of states
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5.5
+ggplot(pareto, aes(x = state)) +
+  geom_col(aes(y = gap), fill = "#2a6f97") +
+  geom_line(aes(y = cum_share / 100 * max(gap), group = 1), colour = "#d1495b", linewidth = 1) +
+  geom_point(aes(y = cum_share / 100 * max(gap)), colour = "#d1495b") +
+  scale_y_continuous(
+    name = "Additional pets to save (gap)",
+    labels = comma,
+    sec.axis = sec_axis(~ . / max(pareto$gap) * 100, name = "Cumulative share of US gap (%)")
+  ) +
+  labs(
+    title = "Twelve states account for about three-quarters of the US shelter lifesaving gap",
+    subtitle = "Top 12 states by additional pets that must be saved to reach a 90% save rate",
+    x = NULL,
+    caption = "Source: Best Friends Animal Society 2025 rankings via TidyTuesday"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+The three largest gaps (`r top3_names`) together make up about `r round(top3_share)`% of the national total, and the top 12 states make up about `r round(top12_share)`%. The typical state is much smaller: the median gap is `r comma(median_gap)` pets, against a mean of `r comma(round(mean_gap))`, which shows how strongly a few large states pull the average up.
+
+## 2. Population changes which states look worst
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5.5
+plot_usmap(data = map_data, values = "gap_per_1000", regions = "states") +
+  scale_fill_viridis_c(
+    option = "magma", direction = -1, name = "Pets to save\nper 1,000 people",
+    na.value = "grey85"
+  ) +
+  labs(
+    title = "Shelter lifesaving gap relative to population, 2025",
+    subtitle = "Raw counts mostly reflect state size; per-capita shows where the burden is heaviest",
+    caption = "Source: Best Friends Animal Society 2025 rankings via TidyTuesday; US Census population"
+  ) +
+  theme(legend.position = "right")
+```
+
+Per person, the heaviest burden falls on **`r top_pc$state[1]`**, which ranks `r raw_rank_of_top_pc` by raw gap size. The five highest states per capita are shown below.
+
+```{r}
+top_pc %>%
+  transmute(
+    State = state,
+    `Gap (pets)` = comma(gap),
+    `Pets to save per 1,000 people` = round(gap_per_1000, 2)
+  ) %>%
+  kable(align = "lrr")
+```
+
+On the map, the heaviest burdens are concentrated in the South, while much of the Northeast, the northern Plains and the West have small gaps per person.
+
+## 3. No-kill states and the save rate
+
+```{r}
+shelter_lifesaving %>%
+  group_by(`No-kill statewide` = if_else(no_kill_statewide, "Yes", "No")) %>%
+  summarise(
+    States = n(),
+    `Total gap (pets)` = comma(sum(gap, na.rm = TRUE)),
+    `States with a reported save rate` = sum(!is.na(save_pct))
+  ) %>%
+  kable(align = "lrrr")
+```
+
+The `r length(nokill_states)` no-kill statewide states (`r paste(nokill_states, collapse = ", ")`) have a gap of zero, so the entire national gap sits in the other states.
+
+Save rate is reported for only **`r n_save_rate` states**, so it cannot support a wider comparison. The chart below shows those states only.
+
+```{r}
+#| fig-width: 7
+#| fig-height: 5
+shelter_lifesaving %>%
+  filter(!is.na(save_pct)) %>%
+  ggplot(aes(x = save_pct, y = gap)) +
+  geom_point(colour = "#2a6f97", size = 3.5, alpha = 0.9) +
+  ggrepel::geom_text_repel(aes(label = state), size = 3.5) +
+  scale_y_continuous(labels = comma) +
+  labs(
+    title = "Save rate and gap for states with a reported save rate",
+    subtitle = paste0("Only ", n_save_rate, " of ", n_states, " states report a save rate"),
+    x = "Save rate (%)",
+    y = "Additional pets to save (gap)",
+    caption = "Source: Best Friends Animal Society 2025 rankings via TidyTuesday"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+In these few states, the lowest save rate goes with the largest gap, but with so few points this is an illustration rather than evidence of a relationship. No statistical test is reported for this reason.
+
+# Limitations
+
+- **Missing save rates.** Save rate is missing for most states, so it was not used for any conclusions.
+- **Upper-bound gaps.** Some gaps are reported only as upper bounds, so totals and shares are approximate.
+- **Approximated shares.** Shares reported as "<" values were approximated using half the limit.
+- **One year only.** The data cover a single year of rankings, so no trend can be assessed.
+- **Gap definition.** The gap depends on the 90% save-rate benchmark, so it measures distance from that target rather than total shelter intake.
+
+# Conclusion
+
+Lifesaving needs are concentrated in a small group of states, mostly in the South, and population-adjusted figures show that smaller states like `r top_pc$state[1]` face a heavier burden than raw counts suggest. Effort aimed at the largest gaps would cover most of the national need, while per-capita figures show where local capacity is most stretched.
+
+*Source: Best Friends Animal Society 2025 state rankings via TidyTuesday (2026-12-08); US Census population estimates via the `usmap` package.*

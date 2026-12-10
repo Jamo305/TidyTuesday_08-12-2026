@@ -1,0 +1,13 @@
+"0","# Cross-checking reported share vs calculated share (should be close)"
+"0","shelter_lifesaving %>%"
+"0","  filter(!below_limit) %>%"
+"0","  summarise(max_abs_diff = max(abs(share_num - share_calc), na.rm = TRUE)) %>%"
+"0","  print()"
+"1","[38;5;246m# A tibble: 1 × 1[39m
+"
+"1","  max_abs_diff
+"
+"1","         [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m1[39m       0.070[4m0[24m
+"

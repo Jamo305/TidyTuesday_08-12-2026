@@ -1,0 +1,50 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBGaW5kaW5nIHdvcmRzIGZ1enp5LWNsb3NlIHRvIFwiaGVtb3JyaGFnZVwiIChjYXRjaGluZyBcImhlbW9yYWdlXCIsIFwiaGFlbW9yYWdlXCIsIGV0Yy4pXG5oZW1vcnJoYWdlPC1maW5kX3dvcmRfdmFyaWFudHMoZGVzYywgdGFyZ2V0ID0gXCJoZW1vcnJoYWdlXCIsIG1heF9kaXN0ID0gMC4yKSB8PiBcbiAgbXV0YXRlKHNlbnRlbmNlID0gZGVzY1tyb3dfaWRdKVxudW5pcXVlKGhlbW9ycmhhZ2Ukd29yZClcblxuaDwtYyhcImhhZW1vcnJoYWdnaWNcIilcblxuaGVtb3JyaGFnZV90eXBvIDwtIGhlbW9ycmhhZ2UgJT4lXG4gIGZpbHRlcih3b3JkICVpbiUgaClcbiNIaWdobGlnaHRpbmcgdGhlIHdyb25nbHkgaWRlbnRpZmllZCBkaWFycmhlYSB0eXBvcyB0byB2ZXJpZnkgdGhlbVxuXG5oZW1vcnJoYWdlX3R5cG8gJT4lXG4gIG11dGF0ZShoaWdobGlnaHRlZCA9IHN0cl9yZXBsYWNlX2FsbChcbiAgICBzZW50ZW5jZSxcbiAgICByZWdleChwYXN0ZTAoXCJcXFxcYlwiLCB3b3JkLCBcIlxcXFxiXCIpLCBpZ25vcmVfY2FzZSA9IFRSVUUpLFxuICAgIH4gYmdZZWxsb3ckYmxhY2soLngpXG4gICkpICU+JVxuICBwdWxsKGhpZ2hsaWdodGVkKSAlPiVcbiAgd2Fsayh+IGNhdCgueCwgXCJcXG5cXG5cIikpXG5cbmBgYCJ9 -->
+
+```r
+# Finding words fuzzy-close to \"hemorrhage\" (catching \"hemorage\", \"haemorage\", etc.)
+hemorrhage<-find_word_variants(desc, target = \"hemorrhage\", max_dist = 0.2) |> 
+  mutate(sentence = desc[row_id])
+unique(hemorrhage$word)
+
+h<-c(\"haemorrhaggic\")
+
+hemorrhage_typo <- hemorrhage %>%
+  filter(word %in% h)
+#Highlighting the wrongly identified diarrhea typos to verify them
+
+hemorrhage_typo %>%
+  mutate(highlighted = str_replace_all(
+    sentence,
+    regex(paste0(\"\\b\", word, \"\\b\"), ignore_case = TRUE),
+    ~ bgYellow$black(.x)
+  )) %>%
+  pull(highlighted) %>%
+  walk(~ cat(.x, \"\n\n\"))
+
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# Finding words fuzzy-close to \"hemorrhage\" (catching \"hemorage\", \"haemorage\", etc.)
+hemorrhage<-find_word_variants(desc, target = \"hemorrhage\", max_dist = 0.2) |> 
+  mutate(sentence = desc[row_id])
+unique(hemorrhage$word)
+
+h<-c(\"haemorrhaggic\")
+
+hemorrhage_typo <- hemorrhage %>%
+  filter(word %in% h)
+#Highlighting the wrongly identified diarrhea typos to verify them
+
+hemorrhage_typo %>%
+  mutate(highlighted = str_replace_all(
+    sentence,
+    regex(paste0(\"\\b\", word, \"\\b\"), ignore_case = TRUE),
+    ~ bgYellow$black(.x)
+  )) %>%
+  pull(highlighted) %>%
+  walk(~ cat(.x, \"\n\n\"))
+
+```"

@@ -1,0 +1,72 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuI0RlZmlubmluZyBlYm9sYSB0ZXJtcyBhbmQgY29uZGl0aW9uc1xuZWJvbGFfdGVybXMgPC0gYyhcbiAgIyBDcml0ZXJpb24gMTogZmV2ZXIgKyBzeW1wdG9tc1xuICBcImZldmVyXCIsIFwiaGlnaCBmZXZlclwiLCBcImZlYnJpbGVcIiwgXCJoZWFkYWNoZVwiLCBcImxldGhhcmd5XCIsIFwid2Vha25lc3NcIiwgXCJmYXRpZ3VlXCIsXG4gIFwibG9zcyBvZiBhcHBldGl0ZVwiLCBcImFub3JleGlhXCIsIFwibXVzY2xlIHBhaW5cIiwgXCJib2R5IHBhaW5cIiwgXCJqb2ludCBwYWluXCIsIFwiYWNoaW5nXCIsXG4gIFwiYWJkb21pbmFsIHBhaW5cIiwgXCJzdG9tYWNoIHBhaW5cIiwgXCJkaWZmaWN1bHR5IHN3YWxsb3dpbmdcIiwgXCJ2b21pdGluZ1wiLCBcInZvbWl0XCIsXG4gIFwiZGlmZmljdWx0eSBicmVhdGhpbmdcIiwgXCJkaWFycmhvZWFcIiwgXCJkaWFycmhlYVwiLCBcImhpY2N1cHNcIixcbiAgXG4gICMgQ3JpdGVyaW9uIDI6IGJsZWVkaW5nXG4gIFwiYmxlZWRpbmdcIiwgXCJibGVlZGluZyBndW1zXCIsIFwiYmxvb2QgaW4gdXJpbmVcIiwgXCJibG9vZHkgZGlhcnJob2VhXCIsIFwiYmxvb2R5IGRpYXJyaGVhXCIsXG4gIFwidm9taXRlZCBibG9vZFwiLCBcInZvbWl0aW5nIGJsb29kXCIsIFwiaGFlbW9ycmhhZ2VcIiwgXCJoZW1vcnJoYWdlXCIsIFwicHVycHVyYVwiLFxuICBcbiAgIyBDcml0ZXJpb24gMzogdW5leHBsYWluZWQgZGVhdGhcbiAgXCJzdWRkZW4gZGVhdGhcIiwgXCJ1bmtub3duIGRlYXRoXCIsIFwidW5leHBsYWluZWQgZGVhdGhcIiwgXCJjYXVzZSBub3Qga25vd25cIixcbiAgXCJ1bmtub3duIGNhdXNlIG9mIGRlYXRoXCIsIFwiZGllZCBzdWRkZW5seVwiLCBcInVua25vd24gc2lja25lc3NcIiwgXCJ1bmtub3duIGlsbG5lc3NcIixcbiAgXCJkaWVkIG9mIHVua25vd25cIiwgXCJjYXVzZSBvZiBkZWF0aCB1bmtub3duXCIsXG4gIFxuICAjIENyaXRlcmlvbiA0OiBhbmltYWwgY29udGFjdFxuICBcImRlYWQgYW5pbWFsXCIsIFwic2ljayBhbmltYWxcIiwgXCJkZWFkIG1vbmtleVwiLCBcImRlYWQgbW9ua2V5c1wiLCBcImRlYWQgYmF0XCIsIFwiZGVhZCBiYXRzXCIsXG4gIFwiYnVzaCBtZWF0XCIsIFwiY29udGFjdCB3aXRoIGRlYWQgYW5pbWFsXCIsIFwiY29udGFjdCB3aXRoIHNpY2sgYW5pbWFsXCIsXG4gIFxuICAjIENyaXRlcmlvbiA1OiB0cmF2ZWwgaGlzdG9yeVxuICBcInRyYXZlbGxlZFwiLCBcInRyYXZlbGVkXCIsIFwiaGlzdG9yeSBvZiB0cmF2ZWxcIiwgXCJ0cmF2ZWwgaGlzdG9yeVwiLCBcInJlY2VudCB0cmF2ZWxcIixcbiAgXCJyZXR1cm5lZCBmcm9tXCIsIFwiY2FtZSBmcm9tXCIsIFwidmlzaXRlZFwiLCBcImNvbmdvXCIsIFwiZHJjXCIsXG4gIFwiZGVtb2NyYXRpYyByZXB1YmxpYyBvZiBjb25nb1wiLCBcImRlbW9jcmF0aWMgcmVwdWJsaWMgb2YgdGhlIGNvbmdvXCIsIFwidWdhbmRhXCIsXG4gIFxuICAjIENyaXRlcmlvbiA2OiBjYXNlIGNvbnRhY3RcbiAgXCJjb250YWN0IHdpdGggc3VzcGVjdGVkIGNhc2VcIiwgXCJjb250YWN0IHdpdGggY29uZmlybWVkIGNhc2VcIiwgXCJjb250YWN0IHdpdGggc2ljayBwZXJzb25cIixcbiAgXCJjb250YWN0IHdpdGggcGF0aWVudFwiLCBcIm51cnNlZCBhIHNpY2sgcGVyc29uXCIsIFwiY2FyZWQgZm9yIGEgc2lja1wiXG4pXG5cbmBgYCJ9 -->
+
+```r
+#Definning ebola terms and conditions
+ebola_terms <- c(
+  # Criterion 1: fever + symptoms
+  \"fever\", \"high fever\", \"febrile\", \"headache\", \"lethargy\", \"weakness\", \"fatigue\",
+  \"loss of appetite\", \"anorexia\", \"muscle pain\", \"body pain\", \"joint pain\", \"aching\",
+  \"abdominal pain\", \"stomach pain\", \"difficulty swallowing\", \"vomiting\", \"vomit\",
+  \"difficulty breathing\", \"diarrhoea\", \"diarrhea\", \"hiccups\",
+  
+  # Criterion 2: bleeding
+  \"bleeding\", \"bleeding gums\", \"blood in urine\", \"bloody diarrhoea\", \"bloody diarrhea\",
+  \"vomited blood\", \"vomiting blood\", \"haemorrhage\", \"hemorrhage\", \"purpura\",
+  
+  # Criterion 3: unexplained death
+  \"sudden death\", \"unknown death\", \"unexplained death\", \"cause not known\",
+  \"unknown cause of death\", \"died suddenly\", \"unknown sickness\", \"unknown illness\",
+  \"died of unknown\", \"cause of death unknown\",
+  
+  # Criterion 4: animal contact
+  \"dead animal\", \"sick animal\", \"dead monkey\", \"dead monkeys\", \"dead bat\", \"dead bats\",
+  \"bush meat\", \"contact with dead animal\", \"contact with sick animal\",
+  
+  # Criterion 5: travel history
+  \"travelled\", \"traveled\", \"history of travel\", \"travel history\", \"recent travel\",
+  \"returned from\", \"came from\", \"visited\", \"congo\", \"drc\",
+  \"democratic republic of congo\", \"democratic republic of the congo\", \"uganda\",
+  
+  # Criterion 6: case contact
+  \"contact with suspected case\", \"contact with confirmed case\", \"contact with sick person\",
+  \"contact with patient\", \"nursed a sick person\", \"cared for a sick\"
+)
+
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+#Definning ebola terms and conditions
+ebola_terms <- c(
+  # Criterion 1: fever + symptoms
+  \"fever\", \"high fever\", \"febrile\", \"headache\", \"lethargy\", \"weakness\", \"fatigue\",
+  \"loss of appetite\", \"anorexia\", \"muscle pain\", \"body pain\", \"joint pain\", \"aching\",
+  \"abdominal pain\", \"stomach pain\", \"difficulty swallowing\", \"vomiting\", \"vomit\",
+  \"difficulty breathing\", \"diarrhoea\", \"diarrhea\", \"hiccups\",
+  
+  # Criterion 2: bleeding
+  \"bleeding\", \"bleeding gums\", \"blood in urine\", \"bloody diarrhoea\", \"bloody diarrhea\",
+  \"vomited blood\", \"vomiting blood\", \"haemorrhage\", \"hemorrhage\", \"purpura\",
+  
+  # Criterion 3: unexplained death
+  \"sudden death\", \"unknown death\", \"unexplained death\", \"cause not known\",
+  \"unknown cause of death\", \"died suddenly\", \"unknown sickness\", \"unknown illness\",
+  \"died of unknown\", \"cause of death unknown\",
+  
+  # Criterion 4: animal contact
+  \"dead animal\", \"sick animal\", \"dead monkey\", \"dead monkeys\", \"dead bat\", \"dead bats\",
+  \"bush meat\", \"contact with dead animal\", \"contact with sick animal\",
+  
+  # Criterion 5: travel history
+  \"travelled\", \"traveled\", \"history of travel\", \"travel history\", \"recent travel\",
+  \"returned from\", \"came from\", \"visited\", \"congo\", \"drc\",
+  \"democratic republic of congo\", \"democratic republic of the congo\", \"uganda\",
+  
+  # Criterion 6: case contact
+  \"contact with suspected case\", \"contact with confirmed case\", \"contact with sick person\",
+  \"contact with patient\", \"nursed a sick person\", \"cared for a sick\"
+)
+
+```"
