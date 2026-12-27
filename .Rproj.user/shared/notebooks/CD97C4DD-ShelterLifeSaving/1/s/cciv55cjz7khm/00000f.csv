@@ -1,5 +1,0 @@
-"0","# ----  Simple descriptive statistics ----------------------------------------"
-"0","shelter_lifesaving %>%"
-"0","  group_by(no_kill_statewide) %>%"
-"0","  summarise(states = n(), median_save_pct = median(save_pct, na.rm = TRUE),"
-"0","            total_gap = sum(gap, na.rm = TRUE))"

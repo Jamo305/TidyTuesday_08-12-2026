@@ -1,6 +1,0 @@
-"0","#|  include: false"
-"0","# importing the data"
-"0","tuesdata <- tidytuesdayR::tt_load(2026, week = 49)"
-"0",""
-"0","shelter_lifesaving <- tuesdata$shelter_lifesaving"
-"0",""

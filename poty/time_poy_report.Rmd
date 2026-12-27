@@ -1,0 +1,258 @@
+---
+title: "Time's Person of the Year, 1927–2026"
+author: "James Odhiambo"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                      fig.width = 9, fig.height = 5)
+library(tidyverse)
+library(knitr)
+theme_set(theme_minimal())
+```
+
+```{r data}
+poy <- readRDS("poy.rds")
+
+# Manual corrections to the keyword-based classification
+fixes <- tribble(
+  ~name,                    ~occupation,                      ~profession,
+  "Martin Luther King Jr.", "Activist",                       "Civil rights leader",
+  "Wallis Simpson",         "Public figure",                  "Socialite",
+  "Andrew Grove",           "Business leader",                "CEO",
+  "Harlow Curtice",         "Business leader",                "Company president",
+  "John Sirica",            "Lawyer",                         "Judge",
+  "Hugh S. Johnson",        "Politician / Government leader", "Government administrator",
+  "Henry Kissinger",        "Politician / Government leader", "National Security Advisor",
+  "Nikita Khrushchev",      "Politician / Government leader", "Party leader",
+  "Kamala Harris",          "Politician / Government leader", "Vice President"
+)
+
+group_label <- "Group, idea or object"
+
+poy <- poy |>
+  rows_update(fixes, by = "name") |>
+  mutate(
+    decade  = floor(year / 10) * 10,
+    country = if_else(country == "West Germany", "Germany", country),
+    # groups have no single age or lifespan
+    across(c(age_when_named, lifespan_or_age),
+           \(x) if_else(gender == group_label, NA, x))
+  )
+
+people <- filter(poy, gender != group_label)
+ages   <- filter(people, !is.na(age_when_named))
+top_occ <- count(poy, occupation, sort = TRUE) |> slice(1)
+```
+
+# Introduction
+
+Since 1927, *Time* magazine has named a Person of the Year: someone, or something, judged to have had the greatest influence on the year's events. The title is not an award for good conduct, which is why the list includes figures such as Adolf Hitler and Joseph Stalin.
+
+This report looks at who has been chosen and how that has changed. It asks which kinds of people are recognised, how often women appear, how old honourees are, who has been chosen more than once and which countries dominate.
+
+# Key findings
+
+The data has `r nrow(poy)` honours across `r n_distinct(poy$year)` years. Of these, `r nrow(people)` went to individuals and `r nrow(poy) - nrow(people)` to groups, ideas or objects.
+
+- **`r top_occ$occupation`** is the largest category, with `r round(100 * top_occ$n / nrow(poy))`% of honours.
+- Women received `r sum(people$gender == "Woman")` of the `r nrow(people)` individual honours.
+- The median age when named was `r median(ages$age_when_named)` years.
+- The United States accounts for `r round(100 * mean(poy$country == "United States"))`% of honours.
+
+# Data and method
+
+The source is the TidyTuesday data for 15 December 2026. Occupation and profession were assigned by matching keywords in each entry's notes, then corrected by hand. Country means the country a person led or was mainly associated with, not necessarily their birthplace. Age is the award year minus the birth year, so it may be off by one.
+
+# Who gets recognised?
+
+Political and government leaders are the natural starting point, since heads of state shape many of a year's biggest events. The table shows how honours are divided. There were `r sum(poy$profession == "President" & poy$country == "United States")` honours for people classed as a United States President.
+
+```{r occupation}
+count(poy, occupation, sort = TRUE) |>
+  mutate(percent = round(100 * n / sum(n), 1)) |>
+  kable()
+```
+
+The chart below shows how the mix has shifted. A taller block means that category took a larger share of the decade's honours.
+
+```{r occupation-decade}
+ggplot(poy, aes(factor(decade), fill = occupation)) +
+  geom_bar(position = "fill") +
+  labs(x = "Decade", y = "Share", fill = NULL,
+       title = "Categories by decade")
+```
+
+The 1920s cover only three years and the 2020s seven, so compare them with care.
+
+## Groups, ideas and objects
+
+*Time* does not always pick a single person. These choices often capture a movement or a shared experience, such as protest, war service or public health work.
+
+```{r groups}
+poy |>
+  filter(gender == group_label) |>
+  select(year, name, profession) |>
+  kable(col.names = c("Year", "Honouree", "Theme"))
+```
+
+## First appearance of each category
+
+```{r firsts}
+poy |>
+  slice_min(year, n = 1, with_ties = FALSE, by = occupation) |>
+  arrange(year) |>
+  select(occupation, year, name) |>
+  kable()
+```
+
+# Gender
+
+Individual honourees have been overwhelmingly men: `r sum(people$gender == "Man")` honours against `r sum(people$gender == "Woman")` for women. Women also appear within some group honours, which these counts do not separate out.
+
+```{r women}
+people |>
+  filter(gender == "Woman") |>
+  arrange(year) |>
+  select(year, name, profession, country) |>
+  kable(col.names = c("Year", "Name", "Role", "Country"),
+        caption = "Women named as individual honourees")
+```
+
+```{r gender}
+ggplot(poy, aes(factor(decade), fill = gender)) +
+  geom_bar(position = "fill") +
+  labs(x = "Decade", y = "Share", fill = NULL, title = "Gender by decade")
+```
+
+```{r model}
+model_data <- mutate(people, woman = as.integer(gender == "Woman"),
+                     decade_num = (year - min(year)) / 10)
+fit <- glm(woman ~ decade_num, family = binomial, data = model_data)
+or  <- exp(coef(fit)[2])
+ci  <- exp(confint(fit)[2, ])
+p   <- summary(fit)$coefficients[2, 4]
+```
+
+A logistic regression gives an odds ratio of `r round(or, 2)` per decade for an individual honouree being a woman (95% CI `r round(ci[1], 2)` to `r round(ci[2], 2)`, p = `r round(p, 3)`). `r if (p < 0.05) "This is evidence of a change over time." else "This is not clear evidence of a change over time. With so few women, the test has little power."`
+
+# Age
+
+Ages are available for `r nrow(ages)` individual honours. The mean age when named was `r round(mean(ages$age_when_named), 1)` years, and the middle half of honourees were between `r quantile(ages$age_when_named, 0.25)` and `r quantile(ages$age_when_named, 0.75)`. This suggests that recognition usually comes well into a career.
+
+```{r age-hist}
+ggplot(ages, aes(age_when_named)) +
+  geom_histogram(binwidth = 5, boundary = 0, fill = "steelblue", colour = "white") +
+  labs(x = "Age when named", y = "Count", title = "Age distribution")
+```
+
+The next chart asks whether honourees have become younger or older. Before 1970 the median age was `r median(ages$age_when_named[ages$year < 1970])`; from 1970 onwards it was `r median(ages$age_when_named[ages$year >= 1970])`. The curve is a guide to the pattern, not a formal test.
+
+```{r age-trend}
+ggplot(ages, aes(year, age_when_named)) +
+  geom_point() +
+  geom_smooth(method = "loess", formula = y ~ x) +
+  labs(x = "Year", y = "Age when named", title = "Age over time")
+```
+
+Age also differs by gender and by type of role. Categories with only one or two people should not be read as typical.
+
+```{r age-gender}
+ages |>
+  summarise(n = n(), youngest = min(age_when_named),
+            median = median(age_when_named), oldest = max(age_when_named),
+            .by = gender) |>
+  kable()
+```
+
+```{r age-occupation}
+ages |>
+  summarise(honours = n(), median_age = median(age_when_named), .by = occupation) |>
+  arrange(median_age) |>
+  kable(col.names = c("Category", "Honours", "Median age"))
+```
+
+The youngest and oldest honourees are listed below.
+
+```{r extremes}
+bind_rows(slice_min(ages, age_when_named), slice_max(ages, age_when_named)) |>
+  select(name, gender, year, age_when_named, profession) |>
+  kable()
+```
+
+# Repeat honourees
+
+Some people have shaped more than one year. `r n_distinct(people$name[duplicated(people$name)])` individuals have been chosen at least twice, and Franklin D. Roosevelt leads with `r sum(people$name == "Franklin D. Roosevelt")` selections.
+
+```{r gaps}
+gaps <- people |>
+  arrange(name, year) |>
+  mutate(gap = year - lag(year), .by = name) |>
+  filter(!is.na(gap))
+longest <- slice_max(gaps, gap, n = 1)
+```
+
+The typical gap between selections was `r median(gaps$gap)` years. The longest was `r longest$gap` years, for `r longest$name`.
+
+```{r repeats}
+people |>
+  summarise(times = n(), first = min(year), last = max(year),
+            profession = paste(unique(profession), collapse = "; "),
+            .by = name) |>
+  filter(times > 1) |>
+  arrange(desc(times), first) |>
+  kable()
+```
+
+# Countries
+
+The list is strongly centred on the United States, as might be expected from an American magazine. The chart shows every country represented.
+
+```{r countries, fig.height=6}
+ggplot(poy, aes(y = fct_rev(fct_infreq(country)))) +
+  geom_bar(fill = "steelblue") +
+  labs(x = "Honours", y = NULL, title = "Honours by country")
+```
+
+The second chart shows whether that focus has changed over time.
+
+```{r us-share}
+poy |>
+  filter(!country %in% c("Multiple", "Not applicable")) |>
+  mutate(origin = if_else(country == "United States", "US", "Non-US")) |>
+  ggplot(aes(factor(decade), fill = origin)) +
+  geom_bar(position = "fill") +
+  labs(x = "Decade", y = "Share", fill = NULL, title = "US and non-US honourees")
+```
+
+# Lifespan
+
+Among individuals who have died, the table summarises how long they lived. Each person is counted once, even if honoured several times.
+
+```{r lifespan}
+people |>
+  filter(status == "Deceased") |>
+  distinct(name, lifespan_or_age) |>
+  summarise(people = n(), mean = round(mean(lifespan_or_age), 1),
+            median = median(lifespan_or_age)) |>
+  kable()
+```
+
+This covers only honourees who have died, so it is not the expected lifespan of all honourees.
+
+# Conclusion
+
+Person of the Year has mostly recognised political power, held by men and often by Americans. There are clear exceptions, including activists, business founders, scientists, artists and collective movements. The list is best read as a record of what one American magazine considered influential, not as a neutral measure of global influence.
+
+# Limitations
+
+- Keyword classification can mislabel entries, and each entry gets only one main category.
+- Country and the manual corrections involve judgement.
+- The dataset is small, especially for women, so group comparisons are uncertain.

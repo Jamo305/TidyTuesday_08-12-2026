@@ -1,3 +1,0 @@
-"0","#Loading the data"
-"0","setwd(""C:/Users/user/Documents/J.m Doc/ICAP/Tasks"")"
-"0","ebs<-read.csv(""ebs_tasks_may_2025_InternPractice.csv"")"
